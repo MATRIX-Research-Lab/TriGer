@@ -1,7 +1,7 @@
 Package: TriGer
 Type: Package
 Title: Structured Cross-Omics Interaction Discovery with a Triple-Graph Model
-Version: 0.99.0
+Version: 0.99.1
 Authors@R: c(
     person(given = "Jiaao", family = "Yu", email = "jy2941@umd.edu",
         role = "aut"),

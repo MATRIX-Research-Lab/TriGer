@@ -42,13 +42,13 @@ triger_association <- function(x, y, method = c("pearson", "spearman")) {
     constant <- apply(xy, 2L, function(v) all(v == v[1L]))
     if (any(constant)) {
         stop("features with zero variance: ",
-            paste(utils::head(colnames(xy)[constant], 5L), collapse = ", "),
+            paste(head(colnames(xy)[constant], 5L), collapse = ", "),
             call. = FALSE)
     }
-    R <- stats::cor(xy, method = method)
+    R <- cor(xy, method = method)
     t_stat <- abs(R) * sqrt((N - 2) / (1 - pmin(R^2, 1 - 1e-12)))
     log_p <- log(2) +
-        stats::pt(t_stat, df = N - 2, lower.tail = FALSE, log.p = TRUE)
+        pt(t_stat, df = N - 2, lower.tail = FALSE, log.p = TRUE)
     P <- -log_p / log(10)
     diag(P) <- 0
     list(R = R, P = P, m = ncol(x), n = ncol(y))
@@ -127,8 +127,8 @@ triger <- function(x, y, lambda1 = 1.5, lambda2 = 1.5, lambda3 = 1.5,
 
 
 .samples_by_features <- function(obj, assay, arg) {
-    if (methods::is(obj, "SummarizedExperiment")) {
-        return(t(SummarizedExperiment::assay(obj, assay)))
+    if (is(obj, "SummarizedExperiment")) {
+        return(t(assay(obj, assay)))
     }
     .as_numeric_matrix(obj, arg)
 }

@@ -65,6 +65,29 @@ The method is described in Yu, Lin and Chen (2026), *Structured cross-omics
 interaction discovery with a triple-graph model*, bioRxiv,
 [doi:10.64898/2026.09.10.749540](https://doi.org/10.64898/2026.09.10.749540).
 
+## TriGer in the Bioconductor ecosystem
+
+`triger()` accepts each omics layer as a `SummarizedExperiment` object, the
+standard Bioconductor container for assay data, and computes the associations
+from a selected assay. Samples of the two layers are matched by their column
+names. The detected modules report the row names of the selected features, so
+the modules can be linked to the feature annotations in `rowData()`.
+
+Several Bioconductor packages also integrate two omics layers measured on the
+same samples. `r Biocpkg("mixOmics")` (sparse PLS, DIABLO) and
+`r Biocpkg("MOFA2")` estimate latent components or factors and select features
+through sparse or regularized loadings. `r Biocpkg("omicade4")` performs
+multiple co-inertia analysis, which yields joint ordinations of samples and
+features. TriGer does not estimate latent variables. It returns explicit sets
+of X and Y features whose pairwise cross-omics associations are dense, and it
+requires each set to be coherent within its own layer.
+
+Biclustering packages such as `r Biocpkg("fabia")`, `r Biocpkg("QUBIC")` and
+`r Biocpkg("iBBiG")` find subsets of samples and features within a single data
+matrix. TriGer searches instead for dense submatrices of the cross-omics
+association matrix and refines them with the two within-omics correlation
+matrices.
+
 # Installation
 
 ```{r install, eval = FALSE}

@@ -1,4 +1,4 @@
-MATLAB_GREY <- grDevices::rgb(0.15, 0.15, 0.15)
+MATLAB_GREY <- rgb(0.15, 0.15, 0.15)
 
 #' Jet colour map
 #'
@@ -262,7 +262,7 @@ plot_all_result <- function(Wp, result, full = FALSE, line = TRUE,
 
     op <- par(no.readonly = TRUE)
     on.exit(par(op))
-    layout(matrix(seq_len(2), 1), widths = c(1, graphics::lcm(2.2)))
+    layout(matrix(seq_len(2), 1), widths = c(1, lcm(2.2)))
     par(mar = c(3, 3.5, 1, 0.5))
     image(seq_len(ncol(M)), seq_len(H), t(M[rev(seq_len(H)), , drop = FALSE]),
         col = cmap, zlim = crange, axes = FALSE, xlab = "", ylab = "",

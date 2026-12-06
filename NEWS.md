@@ -1,3 +1,9 @@
+# TriGer 0.99.1
+
+* `NAMESPACE` imports every package listed in `Imports`.
+* The vignette describes how TriGer works with `SummarizedExperiment` and how
+  it compares with related Bioconductor packages.
+
 # TriGer 0.99.0
 
 * Submitted to Bioconductor.

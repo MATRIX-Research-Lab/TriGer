@@ -6,7 +6,7 @@
 \alias{TriGer-package}
 \title{TriGer: Structured Cross-Omics Interaction Discovery with a Triple-Graph Model}
 \description{
-Detects modules of features that are densely associated across two omics layers and coherent within each layer. Dense cross-omics blocks are found by greedy peeling of the cross-omics association matrix, and large blocks are refined by greedy peeling of the within-omics correlation matrices. Input can be numeric matrices or SummarizedExperiment objects. Plotting functions show the detected modules alongside the within-omics correlation structure.
+Detects modules of features that are densely associated across two omics layers and coherent within each layer. Dense cross-omics blocks are found by greedy peeling of the cross-omics association matrix, and large blocks are refined by greedy peeling of the within-omics correlation matrices. Input can be numeric matrices or SummarizedExperiment objects. Plotting functions show the detected modules alongside the within-omics correlation structure. The method is described in Yu, Lin and Chen (2026) \doi{10.64898/2026.09.10.749540}.
 }
 \seealso{
 Useful links:

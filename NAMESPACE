@@ -12,15 +12,23 @@ export(sort_result)
 export(sort_result_XandY)
 export(triger)
 export(triger_association)
+importFrom(SummarizedExperiment,assay)
 importFrom(grDevices,rgb)
 importFrom(graphics,
   axis,
   box,
   image,
   layout,
+  lcm,
   par,
   plot.new,
   plot.window,
   polygon,
   rect
 )
+importFrom(methods,is)
+importFrom(stats,
+  cor,
+  pt
+)
+importFrom(utils,head)
